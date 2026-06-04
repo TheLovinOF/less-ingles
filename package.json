@@ -1,0 +1,12 @@
+{
+  "name": "english-practice-app",
+  "version": "1.0.0",
+  "description": "Una aplicación web interactiva para practicar inglés y español.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -c-1 -p 3000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

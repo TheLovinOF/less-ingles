@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hola nuv Practica - Métodos Interactivos</title>
+  <meta name="description"
+    content="Practica tu vocabulario en inglés de forma interactiva. Elige entre traducción inglés-español y español-inglés con audio y estadísticas.">
+  <link rel="stylesheet" href="style.css?v=1.1">
+</head>
+
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="logo" id="logo">
+      ⚡ Kelvin<span>Vocab</span>
+    </div>
+    <nav class="nav-links">
+      <button class="nav-btn active" id="btn-nav-home">
+        🏠 Inicio
+      </button>
+      <button class="nav-btn" id="btn-nav-vocab">
+        📚 Vocabulario
+      </button>
+      <button class="nav-btn" id="btn-nav-grammar">
+        ✍️ Gramática
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Viewport -->
+  <main>
+
+    <!-- 1. Welcome and Setup Panel -->
+    <div class="glass-panel welcome-panel" id="welcome-panel">
+      <h1>Hola Nuv Practica</h1>
+      <p>Entrena tu mente, aqui estan todos los temas del pdf que me mandaste.</p>
+
+      <!-- Select Direction Mode -->
+      <div class="selection-group">
+        <span class="selection-label">Modo de Práctica</span>
+        <div class="mode-grid">
+          <div class="option-card mode-card selected" data-mode="en-es" id="mode-en-es">
+            <h3>🇬🇧 Inglés ➔ 🇪🇸 Español</h3>
+            <p>Te muestro la palabra en inglés y tú la traduces al español.</p>
+            <div class="badge"></div>
+          </div>
+          <div class="option-card mode-card" data-mode="es-en" id="mode-es-en">
+            <h3>🇪🇸 Español ➔ 🇬🇧 Inglés</h3>
+            <p>Te muestro la palabra en español y tú la traduces al inglés.</p>
+            <div class="badge"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Select Quiz Type -->
+      <div class="selection-group">
+        <span class="selection-label">Formato de Preguntas</span>
+        <div class="mode-grid">
+          <div class="option-card type-card selected" data-type="choice" id="type-choice">
+            <h3>🎯 Opción Múltiple</h3>
+            <p>Elige la traducción correcta entre 4 alternativas posibles.</p>
+            <div class="badge"></div>
+          </div>
+          <div class="option-card type-card" data-type="write" id="type-write">
+            <h3>⌨️ Respuesta Escrita</h3>
+            <p>Escribe manualmente la traducción correcta en la casilla.</p>
+            <div class="badge"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Select Category -->
+      <div class="selection-group">
+        <label for="session-category" class="selection-label">Categoría de Vocabulario</label>
+        <div class="form-group" style="margin-top: 0.5rem;">
+          <select id="session-category"
+            style="width: 100%; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: white; padding: 1rem; border-radius: 16px; font-size: 1rem; outline: none; cursor: pointer;">
+            <option value="all">Cargando categorías...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <button class="btn-primary" id="btn-start">
+        Comenzar Práctica ➔
+      </button>
+    </div>
+
+    <!-- 2. Interactive Practice Panel -->
+    <div class="glass-panel practice-panel" id="practice-panel">
+
+      <!-- Quiz Panel Header -->
+      <div class="game-header">
+        <button class="exit-btn" id="btn-exit" title="Salir al menú principal">✕</button>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div>
+          <span id="current-num">1</span>/<span id="total-num">10</span>
+        </div>
+      </div>
+
+      <!-- Target word card -->
+      <div class="word-card">
+        <div class="word-display-wrapper">
+          <span class="category-tag" id="category-tag">Verbos</span>
+          <h2 class="word-target" id="word-target">Remember</h2>
+          <button class="pronunciation-btn" id="btn-pronounce" title="Escuchar pronunciación">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Inputs for multiple choice -->
+      <div class="choices-grid" id="choice-area">
+        <!-- Rendered dynamically in app.js -->
+      </div>
+
+      <!-- Inputs for written translations -->
+      <div class="quiz-input-wrapper" id="write-area" style="display: none;">
+        <input type="text" class="answer-input" id="answer-input" placeholder="Escribe la traducción aquí..."
+          autocomplete="off">
+        <p style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Presiona Enter
+          para enviar</p>
+      </div>
+
+      <!-- Feedback Area -->
+      <div class="feedback-box" id="feedback-box"></div>
+
+      <!-- Quick Stats footer -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-val" id="stat-precision">0%</div>
+          <div class="stat-lbl">Precisión</div>
+        </div>
+        <div class="stat-item streak">
+          <div class="stat-val" id="stat-streak">🔥 0</div>
+          <div class="stat-lbl">Racha</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" id="stat-high-streak">0</div>
+          <div class="stat-lbl">Racha Máxima</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. Final Summary & Results Panel -->
+    <div class="glass-panel results-panel" id="results-panel">
+      <h2>🏆 ¡Perfecto!</h2>
+      <p style="color: var(--text-secondary);">Has finalizado esta sesión de práctica.</p>
+
+      <!-- Precision Circle -->
+      <div class="radial-progress-wrapper">
+        <svg class="radial-svg">
+          <circle class="radial-bg" cx="80" cy="80" r="70"></circle>
+          <circle class="radial-fill" id="radial-fill" cx="80" cy="80" r="70"></circle>
+        </svg>
+        <div class="radial-text" id="radial-percent">80%</div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="summary-stats">
+        <div class="summary-card correct-card">
+          <div class="val" id="res-correct">8</div>
+          <div class="lbl">Aciertos</div>
+        </div>
+        <div class="summary-card incorrect-card">
+          <div class="val" id="res-incorrect">2</div>
+          <div class="lbl">Errores</div>
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="results-actions">
+        <button class="btn-secondary" id="btn-results-home">Ir al Inicio</button>
+        <button class="btn-primary" id="btn-restart">Volver a Jugar</button>
+      </div>
+    </div>
+
+    <!-- 4. Vocabulary Manager Panel -->
+    <div class="glass-panel vocabulary-panel" id="vocabulary-panel">
+      <div class="panel-header">
+        <h2>Vocabulario Personal</h2>
+        <div class="table-filter-bar">
+          <input type="text" class="table-search" id="vocab-search" placeholder="🔍 Buscar por palabra o categoría...">
+        </div>
+      </div>
+
+      <div class="editor-layout">
+        <!-- Form to Add/Edit words -->
+        <form class="word-form" id="vocab-form">
+          <h3 style="font-family: var(--font-display); font-weight: 700; margin-bottom: 0.5rem;" id="form-title">Agregar
+            Palabra</h3>
+
+          <div class="form-group">
+            <label for="form-english">Inglés</label>
+            <input type="text" id="form-english" placeholder="e.g. Dream" required autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="form-spanish">Español</label>
+            <input type="text" id="form-spanish" placeholder="e.g. Sueño" required autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="form-category">Categoría</label>
+            <select id="form-category" required>
+              <option value="Verbs">Verbs</option>
+              <option value="Nouns">Nouns</option>
+              <option value="Adjectives">Adjectives</option>
+              <option value="Adverbs">Adverbs</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+            <button type="submit" class="btn-primary" id="btn-form-save"
+              style="padding: 0.8rem; font-size: 1rem; box-shadow: none;">Agregar Palabra</button>
+            <button type="button" class="btn-secondary" id="btn-form-cancel"
+              style="display: none; padding: 0.8rem; font-size: 1rem;">Cancelar</button>
+          </div>
+        </form>
+
+        <!-- Words Table List -->
+        <div class="words-list-container">
+          <div class="table-wrapper">
+            <table id="words-table">
+              <thead>
+                <tr>
+                  <th>Inglés</th>
+                  <th>Español</th>
+                  <th>Categoría</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Rendered dynamically in app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Utility Reset & Export Panel -->
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn-secondary" id="btn-export-json" style="padding: 0.6rem 1rem; font-size: 0.85rem;"
+              title="Descargar vocabulario en formato JSON">
+              📥 Exportar JSON
+            </button>
+            <button class="btn-danger" id="btn-reset-default" style="padding: 0.6rem 1rem; font-size: 0.85rem;"
+              title="Restablecer vocabulario de fábrica">
+              🔄 Restablecer Predeterminado
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Grammar & Structure Panel -->
+    <div class="glass-panel grammar-panel" id="grammar-panel" style="display: none; max-width: 900px;">
+      <div class="panel-header">
+        <h2>Gramática y Estructuras (Sophomore 1)</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.25rem;">Reglas de uso de verbos y combinación de oraciones
+          descriptivas.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+
+        <!-- Physical Features (BE vs HAVE) -->
+        <div
+          style="background: var(--bg-tertiary); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 20px;">
+          <h3
+            style="font-family: var(--font-display); font-weight: 700; color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            🔍 Verbos BE vs. HAVE
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">
+            Para describir las características físicas de las personas, usamos oraciones completas con los verbos
+            <strong>BE</strong> (ser/estar) y <strong>HAVE</strong> (tener).
+          </p>
+
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+            <li style="border-left: 3px solid #3b82f6; padding-left: 0.75rem;">
+              <span style="font-weight: 600; color: white; display: block; font-size: 0.95rem;">Uso de BE (Estatura,
+                Peso, Edad, Piel)</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">Sujeto + BE + Adjetivo /
+                Frase</span>
+              <p style="font-size: 0.9rem; margin-top: 0.25rem; font-family: monospace; color: #93c5fd;">
+                • I am short, average weight.<br>
+                • I'm a young adult.<br>
+                • My skin is tanned.
+              </p>
+            </li>
+            <li style="border-left: 3px solid #8b5cf6; padding-left: 0.75rem;">
+              <span style="font-weight: 600; color: white; display: block; font-size: 0.95rem;">Uso de HAVE (Cabello,
+                Ojos, Labios)</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">Sujeto + HAVE + Adjetivos
+                + Sustantivo</span>
+              <p style="font-size: 0.9rem; margin-top: 0.25rem; font-family: monospace; color: #c084fc;">
+                • I have long, straight, black hair.<br>
+                • I have big dark eyes.<br>
+                • I have thin lips.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Compound Sentences (AND / BUT) -->
+        <div
+          style="background: var(--bg-tertiary); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 20px;">
+          <h3
+            style="font-family: var(--font-display); font-weight: 700; color: #d946ef; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            🔗 Oraciones Compuestas (and / but)
+          </h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.25rem;">
+            Combina oraciones simples en oraciones compuestas (Compound Sentences) usando conjunciones para dar fluidez
+            al describir la personalidad.
+          </p>
+
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+            <li style="border-left: 3px solid var(--success); padding-left: 0.75rem;">
+              <span style="font-weight: 600; color: white; display: block; font-size: 0.95rem;">Uso de "and" (Ideas
+                Similares)</span>
+              <p style="font-size: 0.9rem; margin-top: 0.25rem; font-family: monospace; color: #a7f3d0;">
+                • My mother is persevering <strong>and</strong> she is responsible.<br>
+                • My mother is demanding <strong>and</strong> she is strict.<br>
+                • My brother is lazy <strong>and</strong> he is laid-back.
+              </p>
+            </li>
+            <li style="border-left: 3px solid var(--error); padding-left: 0.75rem;">
+              <span style="font-weight: 600; color: white; display: block; font-size: 0.95rem;">Uso de "but" (Contraste
+                o Sorpresa)</span>
+              <p style="font-size: 0.9rem; margin-top: 0.25rem; font-family: monospace; color: #fecdd3;">
+                • My mother is friendly <strong>but</strong> she is demanding.<br>
+                • My brother doesn't work <strong>but</strong> he studies a lot.
+              </p>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Practice Area inside Grammar (Interactive Constructor) -->
+      <div
+        style="background: rgba(139, 92, 246, 0.05); border: 1px dashed var(--primary); padding: 1.5rem; border-radius: 20px; margin-top: 2rem; text-align: center;">
+        <h4 style="font-family: var(--font-display); font-weight: 700; color: white; margin-bottom: 0.5rem;">✍️
+          Constructor Interactivo de Ejemplos</h4>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Combina rasgos descriptivos
+          para formar oraciones correctas en tu clase.</p>
+
+        <div
+          style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
+          <select id="grammar-subj"
+            style="background: var(--bg-primary); border: 1px solid var(--border-color); color: white; padding: 0.5rem 1rem; border-radius: 10px; font-family: var(--font-sans); outline: none;">
+            <option value="My mother">My mother</option>
+            <option value="My brother">My brother</option>
+            <option value="My best friend">My best friend</option>
+            <option value="I">I</option>
+          </select>
+
+          <span style="color: var(--text-muted);">is</span>
+
+          <select id="grammar-adj1"
+            style="background: var(--bg-primary); border: 1px solid var(--border-color); color: white; padding: 0.5rem 1rem; border-radius: 10px; font-family: var(--font-sans); outline: none;">
+            <option value="friendly">friendly</option>
+            <option value="responsible">responsible</option>
+            <option value="intelligent">intelligent</option>
+            <option value="persevering">persevering</option>
+          </select>
+
+          <select id="grammar-conj"
+            style="background: var(--primary); border: none; color: white; padding: 0.5rem 1rem; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; outline: none; cursor: pointer;">
+            <option value="and">and</option>
+            <option value="but">but</option>
+          </select>
+
+          <select id="grammar-pron"
+            style="background: var(--bg-primary); border: 1px solid var(--border-color); color: white; padding: 0.5rem 1rem; border-radius: 10px; font-family: var(--font-sans); outline: none;">
+            <option value="she is">she is</option>
+            <option value="he is">he is</option>
+            <option value="I am">I am</option>
+          </select>
+
+          <select id="grammar-adj2"
+            style="background: var(--bg-primary); border: 1px solid var(--border-color); color: white; padding: 0.5rem 1rem; border-radius: 10px; font-family: var(--font-sans); outline: none;">
+            <option value="demanding">demanding</option>
+            <option value="strict">strict</option>
+            <option value="laid-back">laid-back</option>
+            <option value="hardworking">hardworking</option>
+          </select>
+        </div>
+
+        <p style="font-family: monospace; font-size: 1.25rem; font-weight: 600; background: var(--bg-primary); padding: 1rem; border-radius: 12px; display: inline-block; border: 1px solid var(--border-color); min-width: 320px;"
+          id="grammar-output">
+          My mother is friendly and she is demanding.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer Info -->
+  <footer>
+    <p>⚡ Desarrollado con Antigravity. Práctica diaria de vocabulario en inglés.</p>
+  </footer>
+
+  <!-- App Script -->
+  <script src="app.js?v=1.1"></script>
+</body>
+
+</html>
