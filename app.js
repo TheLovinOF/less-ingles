@@ -65,6 +65,11 @@ class EnglishPracticeApp {
     this.btnNavVocab = document.getElementById('btn-nav-vocab');
     this.btnNavGrammar = document.getElementById('btn-nav-grammar');
     
+    // Mobile Nav Buttons
+    this.mobileBtnNavHome = document.getElementById('mobile-btn-nav-home');
+    this.mobileBtnNavVocab = document.getElementById('mobile-btn-nav-vocab');
+    this.mobileBtnNavGrammar = document.getElementById('mobile-btn-nav-grammar');
+    
     // Welcome Panel Controls
     this.modeCards = document.querySelectorAll('.mode-card');
     this.typeCards = document.querySelectorAll('.type-card');
@@ -122,6 +127,22 @@ class EnglishPracticeApp {
     this.btnNavGrammar.addEventListener('click', () => {
       this.showPanel('grammar');
     });
+
+    // Mobile Navigation
+    if (this.mobileBtnNavHome) {
+      this.mobileBtnNavHome.addEventListener('click', () => this.showPanel('welcome'));
+    }
+    if (this.mobileBtnNavVocab) {
+      this.mobileBtnNavVocab.addEventListener('click', () => {
+        this.showPanel('vocabulary');
+        this.renderWordsTable();
+      });
+    }
+    if (this.mobileBtnNavGrammar) {
+      this.mobileBtnNavGrammar.addEventListener('click', () => {
+        this.showPanel('grammar');
+      });
+    }
     this.btnExit.addEventListener('click', () => {
       if (confirm('¿Estás seguro de que quieres salir de esta sesión?')) {
         this.showPanel('welcome');
@@ -316,6 +337,10 @@ class EnglishPracticeApp {
     this.btnNavVocab.classList.remove('active');
     this.btnNavGrammar.classList.remove('active');
 
+    if (this.mobileBtnNavHome) this.mobileBtnNavHome.classList.remove('active');
+    if (this.mobileBtnNavVocab) this.mobileBtnNavVocab.classList.remove('active');
+    if (this.mobileBtnNavGrammar) this.mobileBtnNavGrammar.classList.remove('active');
+
     // Hide all
     this.welcomePanel.style.display = 'none';
     this.practicePanel.style.display = 'none';
@@ -327,18 +352,21 @@ class EnglishPracticeApp {
     if (panelName === 'welcome') {
       this.welcomePanel.style.display = 'block';
       this.btnNavHome.classList.add('active');
+      if (this.mobileBtnNavHome) this.mobileBtnNavHome.classList.add('active');
       this.populateCategorySelects(); // update categories dynamically
     } else if (panelName === 'practice') {
       this.practicePanel.style.display = 'block';
     } else if (panelName === 'vocabulary') {
       this.vocabularyPanel.style.display = 'block';
       this.btnNavVocab.classList.add('active');
+      if (this.mobileBtnNavVocab) this.mobileBtnNavVocab.classList.add('active');
       this.populateCategorySelects();
     } else if (panelName === 'results') {
       this.resultsPanel.style.display = 'block';
     } else if (panelName === 'grammar') {
       this.grammarPanel.style.display = 'block';
       this.btnNavGrammar.classList.add('active');
+      if (this.mobileBtnNavGrammar) this.mobileBtnNavGrammar.classList.add('active');
     }
   }
 

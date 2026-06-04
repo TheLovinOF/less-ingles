@@ -922,3 +922,358 @@ footer a {
 footer a:hover {
   color: var(--primary);
 }
+
+/* Grammar Layout Classes */
+.grammar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.grammar-output-box {
+  font-family: monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: var(--bg-primary);
+  padding: 1rem;
+  border-radius: 12px;
+  display: inline-block;
+  border: 1px solid var(--border-color);
+  min-width: 320px;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Vocabulary Utilities */
+.vocab-utility-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Mobile Bottom Navigation (Hidden by default on Desktop) */
+.mobile-nav {
+  display: none;
+}
+
+/* Responsive Media Queries */
+
+/* Tablet & Smaller Screens */
+@media (max-width: 768px) {
+  .grammar-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Specific Screens */
+@media (max-width: 600px) {
+  /* Prevent horizontal overflow on body */
+  body {
+    padding-bottom: 75px; /* Offset for bottom sticky nav */
+  }
+
+  /* Header adjustments */
+  header {
+    padding: 1rem 1.25rem;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none; /* Hide header links on mobile */
+  }
+
+  /* Main & Layout sizing */
+  main {
+    padding: 1rem;
+  }
+
+  .glass-panel {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  /* Sticky Bottom Mobile Navigation */
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    background: rgba(10, 11, 16, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-color);
+    z-index: 999;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mobile-nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: var(--transition-fast);
+    padding: 0.5rem 0;
+    gap: 0.25rem;
+    height: 100%;
+  }
+
+  .mobile-nav-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .mobile-nav-btn.active {
+    color: white;
+    position: relative;
+  }
+
+  .mobile-nav-btn.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background: var(--primary-gradient);
+    border-radius: 0 0 4px 4px;
+  }
+
+  .mobile-nav-icon {
+    font-size: 1.25rem;
+  }
+
+  .mobile-nav-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* Welcome view optimization */
+  .welcome-panel h1 {
+    font-size: 1.85rem;
+  }
+
+  .welcome-panel p {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .selection-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .mode-grid {
+    gap: 0.75rem;
+  }
+
+  .option-card {
+    padding: 0.85rem;
+    border-radius: 12px;
+  }
+
+  .option-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .option-card p {
+    font-size: 0.75rem;
+  }
+
+  .option-card .badge {
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 14px;
+    height: 14px;
+  }
+
+  .option-card.selected .badge::after {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* Practice view optimization */
+  .word-target {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .word-card {
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+  }
+
+  .stats-row {
+    padding-top: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .stat-val {
+    font-size: 1.2rem;
+  }
+
+  .stat-lbl {
+    font-size: 0.65rem;
+  }
+
+  .feedback-box {
+    margin-bottom: 1rem;
+    min-height: 40px;
+    font-size: 1rem;
+  }
+
+  /* Written answer field zoom prevention on mobile */
+  .answer-input {
+    font-size: 1rem; /* min 16px to prevent iOS auto zoom */
+    padding: 0.85rem;
+  }
+
+  /* Results view optimization */
+  .results-panel h2 {
+    font-size: 1.8rem;
+  }
+
+  .summary-stats {
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .summary-card {
+    padding: 1rem;
+  }
+
+  .summary-card .val {
+    font-size: 1.5rem;
+  }
+
+  .results-actions {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  /* Vocabulary Manager optimization */
+  .panel-header h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Convert Table to Card List */
+  #words-table, 
+  #words-table thead, 
+  #words-table tbody, 
+  #words-table th, 
+  #words-table td, 
+  #words-table tr {
+    display: block;
+  }
+
+  #words-table thead {
+    display: none; /* Hide header */
+  }
+
+  #words-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+  }
+
+  #words-table tr {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  #words-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  #words-table td {
+    padding: 0;
+    border: none;
+  }
+
+  /* Column 1: English word */
+  #words-table td:nth-child(1) {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  /* Column 2: Spanish translation */
+  #words-table td:nth-child(2) {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  /* Column 3: Category badge */
+  #words-table td:nth-child(3) {
+    align-self: flex-start;
+  }
+
+  /* Column 4: Actions (Buttons) */
+  #words-table td:nth-child(4) {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .action-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(10, 11, 16, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+  }
+
+  .vocab-utility-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .vocab-utility-row button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Grammar view optimization */
+  .grammar-output-box {
+    font-size: 1rem;
+    min-width: unset;
+    width: 100%;
+    padding: 0.75rem;
+  }
+}
+
+/* Small mobiles and choices optimization */
+@media (max-width: 480px) {
+  .choices-grid {
+    grid-template-columns: 1fr; /* Stack options for easier vertical scrolling and tapping */
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .choice-btn {
+    padding: 0.9rem;
+    font-size: 1rem;
+  }
+}

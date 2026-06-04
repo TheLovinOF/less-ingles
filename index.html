@@ -243,8 +243,7 @@
           </div>
 
           <!-- Utility Reset & Export Panel -->
-          <div
-            style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; gap: 1rem; flex-wrap: wrap;">
+          <div class="vocab-utility-row">
             <button class="btn-secondary" id="btn-export-json" style="padding: 0.6rem 1rem; font-size: 0.85rem;"
               title="Descargar vocabulario en formato JSON">
               📥 Exportar JSON
@@ -266,7 +265,7 @@
           descriptivas.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+      <div class="grammar-grid">
 
         <!-- Physical Features (BE vs HAVE) -->
         <div
@@ -391,14 +390,29 @@
           </select>
         </div>
 
-        <p style="font-family: monospace; font-size: 1.25rem; font-weight: 600; background: var(--bg-primary); padding: 1rem; border-radius: 12px; display: inline-block; border: 1px solid var(--border-color); min-width: 320px;"
-          id="grammar-output">
+        <p class="grammar-output-box" id="grammar-output">
           My mother is friendly and she is demanding.
         </p>
       </div>
     </div>
 
   </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" id="mobile-btn-nav-home">
+      <span class="mobile-nav-icon">🏠</span>
+      <span class="mobile-nav-label">Inicio</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-btn-nav-vocab">
+      <span class="mobile-nav-icon">📚</span>
+      <span class="mobile-nav-label">Vocabulario</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-btn-nav-grammar">
+      <span class="mobile-nav-icon">✍️</span>
+      <span class="mobile-nav-label">Gramática</span>
+    </button>
+  </nav>
 
   <!-- Footer Info -->
   <footer>
